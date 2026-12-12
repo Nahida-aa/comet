@@ -1,3 +1,4 @@
+use iced::Widget as _;
 use crate::beacon::span::present;
 use crate::beacon::{Event, Span};
 use crate::chart;
@@ -127,7 +128,7 @@ impl Present {
                 ),
             ]
             .spacing(10)
-            .into()
+            .boxed()
         });
 
         let charts = [row![
@@ -148,11 +149,11 @@ impl Present {
             ),
         ]
         .spacing(10)
-        .into()]
+        .boxed()]
         .into_iter()
         .chain(primitives);
 
-        column(charts).spacing(10).into()
+        column(charts).spacing(10).boxed()
     }
 }
 

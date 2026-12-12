@@ -1,3 +1,4 @@
+use iced::Widget as _;
 use crate::beacon::{Event, Span};
 use crate::chart;
 use crate::timeline::{self, Timeline};
@@ -83,10 +84,10 @@ impl Overview {
                     )
                 }))
                 .spacing(10)
-                .into()
+                .boxed()
             }),
         )
         .spacing(10)
-        .into()
+        .boxed()
     }
 }

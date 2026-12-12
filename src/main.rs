@@ -1,3 +1,4 @@
+use iced::Widget as _;
 use iced_beacon as beacon;
 use iced_beacon::core;
 
@@ -326,7 +327,7 @@ impl Comet {
                 .spacing(30)
                 .align_y(Center),
             )
-            .into(),
+            .boxed(),
             State::Working {
                 name,
                 can_time_travel,
@@ -350,9 +351,9 @@ impl Comet {
 
                         text(datetime.format("%d/%m/%Y %H:%M:%S%.3f").to_string())
                             .size(10)
-                            .into()
+                            .boxed()
                     } else {
-                        Element::from(space::horizontal())
+                        space::horizontal().boxed()
                     };
 
                     let time_travel = if *can_time_travel {
@@ -362,7 +363,7 @@ impl Comet {
                             tooltip::Position::Bottom,
                         )
                     } else {
-                        Element::from(space::horizontal())
+                        space::horizontal().boxed()
                     };
 
                     let tabs = {
@@ -385,9 +386,9 @@ impl Comet {
                                         }
                                     }))
                                 ]
-                                .into()
+                                .boxed()
                             } else {
-                                button(label).on_press(on_press).style(button::text).into()
+                                button(label).on_press(on_press).style(button::text).boxed()
                             }
                         }
 
@@ -426,16 +427,16 @@ impl Comet {
                 let screen = match &self.screen {
                     Screen::Overview(overview) => overview
                         .view(&self.timeline, self.offset, self.selection, self.zoom)
-                        .map(Message::Chart),
+                        .map(Message::Chart).boxed(),
                     Screen::Update(update) => update
                         .view(&self.timeline, self.offset, self.selection, self.zoom)
-                        .map(Message::Chart),
+                        .map(Message::Chart).boxed(),
                     Screen::Present(present) => present
                         .view(&self.timeline, self.offset, self.selection, self.zoom)
-                        .map(Message::Chart),
+                        .map(Message::Chart).boxed(),
                     Screen::Custom(custom) => custom
                         .view(&self.timeline, self.offset, self.selection, self.zoom)
-                        .map(Message::Custom),
+                        .map(Message::Custom).boxed(),
                 };
 
                 let timeline = {
@@ -516,13 +517,13 @@ impl Comet {
                             .align_y(Center);
 
                         if is_live {
-                            live.into()
+                            live.boxed()
                         } else {
                             button(live)
                                 .padding(0)
                                 .on_press(Message::GoLive)
                                 .style(button::text)
-                                .into()
+                                .boxed()
                         }
                     };
 
@@ -538,7 +539,7 @@ impl Comet {
                 column![header, screen, timeline]
                     .spacing(10)
                     .padding(10)
-                    .into()
+                    .boxed()
             }
         }
     }

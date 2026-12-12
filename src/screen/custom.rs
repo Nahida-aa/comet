@@ -1,3 +1,4 @@
+use iced::Widget as _;
 use crate::beacon;
 use crate::beacon::span;
 use crate::chart;
@@ -134,7 +135,7 @@ impl Custom {
                 ))
                 .width(Fit.max(600.0)),
             )
-            .into();
+            .boxed();
         }
 
         let charts = self.timings.iter().map(|(name, cache)| {
@@ -152,6 +153,6 @@ impl Custom {
             )
         });
 
-        column(charts).spacing(10).into()
+        column(charts).spacing(10).boxed()
     }
 }

@@ -1,3 +1,4 @@
+use iced::Widget as _;
 use crate::beacon;
 use crate::beacon::span::present;
 use crate::beacon::span::{self, Span};
@@ -148,7 +149,7 @@ pub fn performance<'a>(
         })
         .width(Fill)
         .height(Fill)
-        .into(),
+        .boxed(),
     }
 }
 
@@ -174,7 +175,7 @@ pub fn updates<'a>(
     })
     .width(Fill)
     .height(Fill)
-    .into()
+    .boxed()
 }
 
 pub fn tasks_spawned<'a>(
@@ -199,7 +200,7 @@ pub fn tasks_spawned<'a>(
     })
     .width(Fill)
     .height(Fill)
-    .into()
+    .boxed()
 }
 
 pub fn subscriptions_alive<'a>(
@@ -224,7 +225,7 @@ pub fn subscriptions_alive<'a>(
     })
     .width(Fill)
     .height(Fill)
-    .into()
+    .boxed()
 }
 
 pub fn layers_rendered<'a>(
@@ -257,7 +258,7 @@ pub fn layers_rendered<'a>(
     })
     .width(Fill)
     .height(Fill)
-    .into()
+    .boxed()
 }
 
 pub fn message_rate<'a>(
@@ -284,7 +285,7 @@ pub fn message_rate<'a>(
     })
     .width(Fill)
     .height(Fill)
-    .into()
+    .boxed()
 }
 
 struct BarChart<'a, I, T, A>

@@ -1,3 +1,4 @@
+use iced::Widget as _;
 use iced::border;
 use iced::padding;
 use iced::theme;
@@ -8,11 +9,11 @@ pub use iced_palace::widget::diffused_text;
 
 pub fn card<'a, Message: 'a>(
     title: impl text::IntoFragment<'a>,
-    content: impl Into<Element<'a, Message>>,
+    content: impl iced::Widget<Message> + 'a,
 ) -> Element<'a, Message> {
     container(column![
         container(diffused_text(title)).padding(padding::all(10).bottom(5)),
-        content.into()
+        content.boxed()
     ])
     .style(|theme| {
         let style = container::bordered_box(theme);
@@ -24,7 +25,7 @@ pub fn card<'a, Message: 'a>(
             ..style
         }
     })
-    .into()
+    .boxed()
 }
 
 pub fn circle<'a, Message: 'a>(
@@ -38,11 +39,11 @@ pub fn circle<'a, Message: 'a>(
             border: border::rounded(4),
             ..container::Style::default()
         })
-        .into()
+        .boxed()
 }
 
 pub fn tip<'a, Message: 'a>(
-    content: impl Into<Element<'a, Message>>,
+    content: impl iced::Widget<Message> + 'a,
     tip: impl text::IntoFragment<'a>,
     position: tooltip::Position,
 ) -> Element<'a, Message> {
@@ -51,7 +52,7 @@ pub fn tip<'a, Message: 'a>(
         container(text(tip).size(8))
             .padding(5)
             .style(container::rounded_box),
-        position,
     )
-    .into()
+    .position(position)
+    .boxed()
 }
